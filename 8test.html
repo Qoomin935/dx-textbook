@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第8章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第8章 予定表の共有（Outlook）</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. 予定表共有の目的は何か？</p>
+<label><input type="radio" name="q1" value="a">作業を増やす</label><br>
+<label><input type="radio" name="q1" value="b">スケジュールの可視化</label><br>
+<label><input type="radio" name="q1" value="c">紙を増やす</label><br>
+<label><input type="radio" name="q1" value="d">連絡を減らす</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. 予定表共有により可能になることは？</p>
+<label><input type="radio" name="q2" value="a">他人の予定が見えない</label><br>
+<label><input type="radio" name="q2" value="b">空き時間の確認</label><br>
+<label><input type="radio" name="q2" value="c">通信速度向上</label><br>
+<label><input type="radio" name="q2" value="d">データ削除</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. テレワーク時に予定表共有が重要な理由は？</p>
+<label><input type="radio" name="q3" value="a">出社不要だから</label><br>
+<label><input type="radio" name="q3" value="b">相手の状況が見えないため</label><br>
+<label><input type="radio" name="q3" value="c">通信が遅い</label><br>
+<label><input type="radio" name="q3" value="d">メール不要</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. Outlook予定表で確認できることは？</p>
+<label><input type="radio" name="q4" value="a">売上</label><br>
+<label><input type="radio" name="q4" value="b">他メンバーの予定</label><br>
+<label><input type="radio" name="q4" value="c">通信速度</label><br>
+<label><input type="radio" name="q4" value="d">CPU性能</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. 予定表で注意すべきことは？</p>
+<label><input type="radio" name="q5" value="a">誰にも見えない</label><br>
+<label><input type="radio" name="q5" value="b">他人に予定を入れられる可能性がある</label><br>
+<label><input type="radio" name="q5" value="c">削除できない</label><br>
+<label><input type="radio" name="q5" value="d">更新できない</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. 予定表共有で防げることは？</p>
+<label><input type="radio" name="q6" value="a">ダブルブッキング</label><br>
+<label><input type="radio" name="q6" value="b">メールの削除</label><br>
+<label><input type="radio" name="q6" value="c">PCの故障</label><br>
+<label><input type="radio" name="q6" value="d">ネット障害</label><br>
+<button onclick="checkAnswer('q6','a','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. 予定表の「予定あり」表示の目的は？</p>
+<label><input type="radio" name="q7" value="a">詳細を隠す</label><br>
+<label><input type="radio" name="q7" value="b">予定を削除する</label><br>
+<label><input type="radio" name="q7" value="c">予定を増やす</label><br>
+<label><input type="radio" name="q7" value="d">通知を止める</label><br>
+<button onclick="checkAnswer('q7','a','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. 会議室などの設備を予定表で管理するメリットは？</p>
+<label><input type="radio" name="q8" value="a">利用状況がわからない</label><br>
+<label><input type="radio" name="q8" value="b">予約の重複を防げる</label><br>
+<label><input type="radio" name="q8" value="c">紙で管理できる</label><br>
+<label><input type="radio" name="q8" value="d">通知が来ない</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. Outlook予定表で共有できるものは？</p>
+<label><input type="radio" name="q9" value="a">予定のみ</label><br>
+<label><input type="radio" name="q9" value="b">予定と空き時間</label><br>
+<label><input type="radio" name="q9" value="c">メール内容</label><br>
+<label><input type="radio" name="q9" value="d">ファイル名</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. 予定表共有が社内の風通しを良くする理由は？</p>
+<label><input type="radio" name="q10" value="a">予定が見えず不安が増える</label><br>
+<label><input type="radio" name="q10" value="b">相手の状況がわかり安心できる</label><br>
+<label><input type="radio" name="q10" value="c">連絡が取れなくなる</label><br>
+<label><input type="radio" name="q10" value="d">会議が増える</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

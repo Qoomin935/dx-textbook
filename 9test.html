@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第9章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第9章 ビジネスチャット（Teams）</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. ビジネスチャットとは何か？</p>
+<label><input type="radio" name="q1" value="a">電話の代わり</label><br>
+<label><input type="radio" name="q1" value="b">リアルタイムでやり取りするツール</label><br>
+<label><input type="radio" name="q1" value="c">メールのみ</label><br>
+<label><input type="radio" name="q1" value="d">会計ソフト</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. Teamsの主な用途は？</p>
+<label><input type="radio" name="q2" value="a">在庫管理</label><br>
+<label><input type="radio" name="q2" value="b">コミュニケーション</label><br>
+<label><input type="radio" name="q2" value="c">印刷</label><br>
+<label><input type="radio" name="q2" value="d">電源管理</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. チャットの特徴は？</p>
+<label><input type="radio" name="q3" value="a">返信に時間がかかる</label><br>
+<label><input type="radio" name="q3" value="b">気軽で迅速なやり取り</label><br>
+<label><input type="radio" name="q3" value="c">一方通行</label><br>
+<label><input type="radio" name="q3" value="d">履歴が残らない</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. 電話連絡の問題点として挙げられるものは？</p>
+<label><input type="radio" name="q4" value="a">記録が残る</label><br>
+<label><input type="radio" name="q4" value="b">作業を中断する</label><br>
+<label><input type="radio" name="q4" value="c">効率が上がる</label><br>
+<label><input type="radio" name="q4" value="d">時間短縮</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. チャットの利点は？</p>
+<label><input type="radio" name="q5" value="a">記録が残らない</label><br>
+<label><input type="radio" name="q5" value="b">履歴が残る</label><br>
+<label><input type="radio" name="q5" value="c">通信不可</label><br>
+<label><input type="radio" name="q5" value="d">削除不可</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. チャットで適している場面は？</p>
+<label><input type="radio" name="q6" value="a">長文の正式文書</label><br>
+<label><input type="radio" name="q6" value="b">簡単な連絡</label><br>
+<label><input type="radio" name="q6" value="c">契約書送付のみ</label><br>
+<label><input type="radio" name="q6" value="d">保存専用</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. チャット導入による効果は？</p>
+<label><input type="radio" name="q7" value="a">業務停止</label><br>
+<label><input type="radio" name="q7" value="b">業務効率化</label><br>
+<label><input type="radio" name="q7" value="c">紙増加</label><br>
+<label><input type="radio" name="q7" value="d">通信停止</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. メールとチャットの違いは？</p>
+<label><input type="radio" name="q8" value="a">同じ</label><br>
+<label><input type="radio" name="q8" value="b">チャットは即時性が高い</label><br>
+<label><input type="radio" name="q8" value="c">メールが速い</label><br>
+<label><input type="radio" name="q8" value="d">通信できない</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. チャットの注意点は？</p>
+<label><input type="radio" name="q9" value="a">誰も見ない</label><br>
+<label><input type="radio" name="q9" value="b">気軽すぎて雑になりがち</label><br>
+<label><input type="radio" name="q9" value="c">削除できない</label><br>
+<label><input type="radio" name="q9" value="d">通信不可</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. ビジネスチャット導入の目的は？</p>
+<label><input type="radio" name="q10" value="a">業務を増やす</label><br>
+<label><input type="radio" name="q10" value="b">コミュニケーション効率化</label><br>
+<label><input type="radio" name="q10" value="c">通信停止</label><br>
+<label><input type="radio" name="q10" value="d">紙管理強化</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

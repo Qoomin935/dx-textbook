@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第11章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第11章 ファイル共有（OneDrive・SharePoint）</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. OneDriveとは何か？</p>
+<label><input type="radio" name="q1" value="a">メール</label><br>
+<label><input type="radio" name="q1" value="b">クラウド上の保存場所</label><br>
+<label><input type="radio" name="q1" value="c">プリンター</label><br>
+<label><input type="radio" name="q1" value="d">通信回線</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. クラウドの特徴は？</p>
+<label><input type="radio" name="q2" value="a">1台のPCのみ</label><br>
+<label><input type="radio" name="q2" value="b">どこからでもアクセス可能</label><br>
+<label><input type="radio" name="q2" value="c">保存不可</label><br>
+<label><input type="radio" name="q2" value="d">オフライン専用</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. SharePointの用途は？</p>
+<label><input type="radio" name="q3" value="a">ゲーム</label><br>
+<label><input type="radio" name="q3" value="b">チームでのファイル共有</label><br>
+<label><input type="radio" name="q3" value="c">音楽再生</label><br>
+<label><input type="radio" name="q3" value="d">通信速度向上</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. ファイル共有のメリットは？</p>
+<label><input type="radio" name="q4" value="a">作業が増える</label><br>
+<label><input type="radio" name="q4" value="b">情報共有がスムーズ</label><br>
+<label><input type="radio" name="q4" value="c">削除できない</label><br>
+<label><input type="radio" name="q4" value="d">紙が増える</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. 共有リンクとは？</p>
+<label><input type="radio" name="q5" value="a">PC接続</label><br>
+<label><input type="radio" name="q5" value="b">URLでファイル共有する仕組み</label><br>
+<label><input type="radio" name="q5" value="c">印刷方式</label><br>
+<label><input type="radio" name="q5" value="d">通信機器</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. アクセス権の役割は？</p>
+<label><input type="radio" name="q6" value="a">速度向上</label><br>
+<label><input type="radio" name="q6" value="b">閲覧・編集の制御</label><br>
+<label><input type="radio" name="q6" value="c">削除のみ</label><br>
+<label><input type="radio" name="q6" value="d">保存不可</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. バージョン管理とは？</p>
+<label><input type="radio" name="q7" value="a">削除管理</label><br>
+<label><input type="radio" name="q7" value="b">変更履歴を管理する</label><br>
+<label><input type="radio" name="q7" value="c">通信管理</label><br>
+<label><input type="radio" name="q7" value="d">容量管理</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. 同時編集の特徴は？</p>
+<label><input type="radio" name="q8" value="a">1人のみ編集</label><br>
+<label><input type="radio" name="q8" value="b">複数人で同時に編集できる</label><br>
+<label><input type="radio" name="q8" value="c">保存不可</label><br>
+<label><input type="radio" name="q8" value="d">通信停止</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. ファイル共有の注意点は？</p>
+<label><input type="radio" name="q9" value="a">誰でも見られる</label><br>
+<label><input type="radio" name="q9" value="b">権限管理が必要</label><br>
+<label><input type="radio" name="q9" value="c">削除できない</label><br>
+<label><input type="radio" name="q9" value="d">保存不可</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. ファイル共有の目的は？</p>
+<label><input type="radio" name="q10" value="a">業務停止</label><br>
+<label><input type="radio" name="q10" value="b">チームで効率よく作業する</label><br>
+<label><input type="radio" name="q10" value="c">紙保存</label><br>
+<label><input type="radio" name="q10" value="d">削除専用</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

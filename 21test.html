@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第21章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第21章 クラウド活用と拡張性</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. クラウドの特徴は？</p>
+<label><input type="radio" name="q1" value="a">固定設備のみ</label><br>
+<label><input type="radio" name="q1" value="b">柔軟に拡張できる</label><br>
+<label><input type="radio" name="q1" value="c">容量固定</label><br>
+<label><input type="radio" name="q1" value="d">通信不可</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. スケーラビリティとは？</p>
+<label><input type="radio" name="q2" value="a">削除機能</label><br>
+<label><input type="radio" name="q2" value="b">必要に応じて拡張できる能力</label><br>
+<label><input type="radio" name="q2" value="c">通信停止</label><br>
+<label><input type="radio" name="q2" value="d">保存のみ</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. クラウド利用のメリットは？</p>
+<label><input type="radio" name="q3" value="a">コスト増加</label><br>
+<label><input type="radio" name="q3" value="b">必要な分だけ利用できる</label><br>
+<label><input type="radio" name="q3" value="c">固定化</label><br>
+<label><input type="radio" name="q3" value="d">削除専用</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. オンプレミスとは？</p>
+<label><input type="radio" name="q4" value="a">クラウドのみ</label><br>
+<label><input type="radio" name="q4" value="b">自社環境でシステム運用</label><br>
+<label><input type="radio" name="q4" value="c">通信方式</label><br>
+<label><input type="radio" name="q4" value="d">削除機能</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. クラウドとオンプレの違いは？</p>
+<label><input type="radio" name="q5" value="a">同じ</label><br>
+<label><input type="radio" name="q5" value="b">管理方法が異なる</label><br>
+<label><input type="radio" name="q5" value="c">通信不可</label><br>
+<label><input type="radio" name="q5" value="d">削除専用</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. クラウドで重要なことは？</p>
+<label><input type="radio" name="q6" value="a">放置</label><br>
+<label><input type="radio" name="q6" value="b">適切な管理と運用</label><br>
+<label><input type="radio" name="q6" value="c">削除</label><br>
+<label><input type="radio" name="q6" value="d">停止</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. クラウドのコスト管理の特徴は？</p>
+<label><input type="radio" name="q7" value="a">固定費のみ</label><br>
+<label><input type="radio" name="q7" value="b">従量課金</label><br>
+<label><input type="radio" name="q7" value="c">無料のみ</label><br>
+<label><input type="radio" name="q7" value="d">不明</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. クラウド導入で実現するものは？</p>
+<label><input type="radio" name="q8" value="a">柔軟な業務環境</label><br>
+<label><input type="radio" name="q8" value="b">作業停止</label><br>
+<label><input type="radio" name="q8" value="c">削除</label><br>
+<label><input type="radio" name="q8" value="d">固定化</label><br>
+<button onclick="checkAnswer('q8','a','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. 拡張性が重要な理由は？</p>
+<label><input type="radio" name="q9" value="a">変化不要</label><br>
+<label><input type="radio" name="q9" value="b">ビジネス成長に対応</label><br>
+<label><input type="radio" name="q9" value="c">削除</label><br>
+<label><input type="radio" name="q9" value="d">停止</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. クラウド活用の最終目的は？</p>
+<label><input type="radio" name="q10" value="a">IT導入のみ</label><br>
+<label><input type="radio" name="q10" value="b">ビジネス成長の支援</label><br>
+<label><input type="radio" name="q10" value="c">削除</label><br>
+<label><input type="radio" name="q10" value="d">停止</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

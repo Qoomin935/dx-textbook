@@ -1,0 +1,148 @@
+第３章
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第3章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第3章 時代の変化に対応する（AI・社会変化）</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. 時代に対応できない企業はどうなるか？</p>
+<label><input type="radio" name="q1" value="a">成長する</label><br>
+<label><input type="radio" name="q1" value="b">淘汰される</label><br>
+<label><input type="radio" name="q1" value="c">安定する</label><br>
+<label><input type="radio" name="q1" value="d">変化しない</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. 現代の変化の特徴は？</p>
+<label><input type="radio" name="q2" value="a">ゆっくり変化</label><br>
+<label><input type="radio" name="q2" value="b">変化はない</label><br>
+<label><input type="radio" name="q2" value="c">非常に速い変化</label><br>
+<label><input type="radio" name="q2" value="d">一定変化</label><br>
+<button onclick="checkAnswer('q2','c','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. AIとは何の略か？</p>
+<label><input type="radio" name="q3" value="a">Automatic Intelligence</label><br>
+<label><input type="radio" name="q3" value="b">Artificial Intelligence</label><br>
+<label><input type="radio" name="q3" value="c">Advanced Internet</label><br>
+<label><input type="radio" name="q3" value="d">Application Interface</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. 現在のAIの種類はどれか？</p>
+<label><input type="radio" name="q4" value="a">強いAI</label><br>
+<label><input type="radio" name="q4" value="b">弱いAI</label><br>
+<label><input type="radio" name="q4" value="c">完全AI</label><br>
+<label><input type="radio" name="q4" value="d">人間AI</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. 生成AIの特徴はどれか？</p>
+<label><input type="radio" name="q5" value="a">人間の指示不要</label><br>
+<label><input type="radio" name="q5" value="b">文章や画像を生成できる</label><br>
+<label><input type="radio" name="q5" value="c">動かない</label><br>
+<label><input type="radio" name="q5" value="d">保存専用</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. ハルシネーションとは何か？</p>
+<label><input type="radio" name="q6" value="a">高速処理</label><br>
+<label><input type="radio" name="q6" value="b">誤情報を出すこと</label><br>
+<label><input type="radio" name="q6" value="c">通信エラー</label><br>
+<label><input type="radio" name="q6" value="d">データ削除</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. 特化型AIの特徴は？</p>
+<label><input type="radio" name="q7" value="a">すべての分野対応</label><br>
+<label><input type="radio" name="q7" value="b">特定分野に特化</label><br>
+<label><input type="radio" name="q7" value="c">感情を持つ</label><br>
+<label><input type="radio" name="q7" value="d">人間になる</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. 汎用型AIとは何か？</p>
+<label><input type="radio" name="q8" value="a">特定分野専用</label><br>
+<label><input type="radio" name="q8" value="b">人間のように幅広く対応</label><br>
+<label><input type="radio" name="q8" value="c">計算のみ</label><br>
+<label><input type="radio" name="q8" value="d">データ保存のみ</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. 人手不足解消のために重要なことは？</p>
+<label><input type="radio" name="q9" value="a">残業増加</label><br>
+<label><input type="radio" name="q9" value="b">ITによる自動化</label><br>
+<label><input type="radio" name="q9" value="c">人員削減のみ</label><br>
+<label><input type="radio" name="q9" value="d">無対応</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. トレンドを把握する方法に含まれないものは？</p>
+<label><input type="radio" name="q10" value="a">ニュースサイト</label><br>
+<label><input type="radio" name="q10" value="b">SNS</label><br>
+<label><input type="radio" name="q10" value="c">生成AI</label><br>
+<label><input type="radio" name="q10" value="d">紙のみで情報収集</label><br>
+<button onclick="checkAnswer('q10','d','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第18章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第18章 情報共有と連携活用</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. 情報共有の目的は？</p>
+<label><input type="radio" name="q1" value="a">情報を隠す</label><br>
+<label><input type="radio" name="q1" value="b">組織全体で活用する</label><br>
+<label><input type="radio" name="q1" value="c">削除する</label><br>
+<label><input type="radio" name="q1" value="d">個人保存のみ</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. 属人化を防ぐために必要なことは？</p>
+<label><input type="radio" name="q2" value="a">個別管理</label><br>
+<label><input type="radio" name="q2" value="b">情報共有</label><br>
+<label><input type="radio" name="q2" value="c">削除</label><br>
+<label><input type="radio" name="q2" value="d">放置</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. TeamsとSharePointの関係は？</p>
+<label><input type="radio" name="q3" value="a">無関係</label><br>
+<label><input type="radio" name="q3" value="b">連携して利用される</label><br>
+<label><input type="radio" name="q3" value="c">競合ツール</label><br>
+<label><input type="radio" name="q3" value="d">通信機器</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. 情報共有が不足するとどうなるか？</p>
+<label><input type="radio" name="q4" value="a">効率向上</label><br>
+<label><input type="radio" name="q4" value="b">ミスや遅延が発生</label><br>
+<label><input type="radio" name="q4" value="c">速度向上</label><br>
+<label><input type="radio" name="q4" value="d">問題なし</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. チームでの情報共有の利点は？</p>
+<label><input type="radio" name="q5" value="a">個人作業増加</label><br>
+<label><input type="radio" name="q5" value="b">業務効率向上</label><br>
+<label><input type="radio" name="q5" value="c">通信停止</label><br>
+<label><input type="radio" name="q5" value="d">削除増加</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. 適切な情報共有の方法は？</p>
+<label><input type="radio" name="q6" value="a">口頭のみ</label><br>
+<label><input type="radio" name="q6" value="b">ツールで記録・共有する</label><br>
+<label><input type="radio" name="q6" value="c">紙のみ</label><br>
+<label><input type="radio" name="q6" value="d">記録しない</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. DXにおいて重要な考え方は？</p>
+<label><input type="radio" name="q7" value="a">個別最適</label><br>
+<label><input type="radio" name="q7" value="b">全体最適</label><br>
+<label><input type="radio" name="q7" value="c">削除</label><br>
+<label><input type="radio" name="q7" value="d">無関心</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. 情報共有の際に重要なことは？</p>
+<label><input type="radio" name="q8" value="a">自由に公開</label><br>
+<label><input type="radio" name="q8" value="b">適切な権限設定</label><br>
+<label><input type="radio" name="q8" value="c">削除</label><br>
+<label><input type="radio" name="q8" value="d">無管理</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. 組織でDXを進めるために必要なことは？</p>
+<label><input type="radio" name="q9" value="a">個人任せ</label><br>
+<label><input type="radio" name="q9" value="b">全体での取り組み</label><br>
+<label><input type="radio" name="q9" value="c">放置</label><br>
+<label><input type="radio" name="q9" value="d">停止</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. 情報共有の最終目的は？</p>
+<label><input type="radio" name="q10" value="a">管理のみ</label><br>
+<label><input type="radio" name="q10" value="b">組織の成果向上</label><br>
+<label><input type="radio" name="q10" value="c">削除</label><br>
+<label><input type="radio" name="q10" value="d">個人完結</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第7章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第7章 独自ドメインとメール</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. ドメインとは何を指すか？</p>
+<label><input type="radio" name="q1" value="a">メールの本文</label><br>
+<label><input type="radio" name="q1" value="b">@以降の文字列</label><br>
+<label><input type="radio" name="q1" value="c">パスワード</label><br>
+<label><input type="radio" name="q1" value="d">ファイル名</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. 独自ドメインを使うメリットは？</p>
+<label><input type="radio" name="q2" value="a">無料になる</label><br>
+<label><input type="radio" name="q2" value="b">信頼性が向上する</label><br>
+<label><input type="radio" name="q2" value="c">速度が速くなる</label><br>
+<label><input type="radio" name="q2" value="d">容量が増える</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. フリーメールの問題点は？</p>
+<label><input type="radio" name="q3" value="a">使えない</label><br>
+<label><input type="radio" name="q3" value="b">信頼性が低く見られる</label><br>
+<label><input type="radio" name="q3" value="c">送信できない</label><br>
+<label><input type="radio" name="q3" value="d">保存できない</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. 独自ドメインが「身元証明」となる理由は？</p>
+<label><input type="radio" name="q4" value="a">誰でも作れるから</label><br>
+<label><input type="radio" name="q4" value="b">企業が管理しているから</label><br>
+<label><input type="radio" name="q4" value="c">無料だから</label><br>
+<label><input type="radio" name="q4" value="d">速いから</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. Microsoft 365でドメインの役割は？</p>
+<label><input type="radio" name="q5" value="a">速度管理</label><br>
+<label><input type="radio" name="q5" value="b">内部・外部ユーザー区別</label><br>
+<label><input type="radio" name="q5" value="c">容量管理</label><br>
+<label><input type="radio" name="q5" value="d">電源管理</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. 「.co.jp」ドメインの特徴は？</p>
+<label><input type="radio" name="q6" value="a">誰でも取得可</label><br>
+<label><input type="radio" name="q6" value="b">日本法人限定</label><br>
+<label><input type="radio" name="q6" value="c">無料取得</label><br>
+<label><input type="radio" name="q6" value="d">海外専用</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. ドメイン取得の方法は？</p>
+<label><input type="radio" name="q7" value="a">銀行で申請</label><br>
+<label><input type="radio" name="q7" value="b">登録業者（レジストラ）経由</label><br>
+<label><input type="radio" name="q7" value="c">PCで作成</label><br>
+<label><input type="radio" name="q7" value="d">無料配布</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. 良いドメインの特徴は？</p>
+<label><input type="radio" name="q8" value="a">長い名前</label><br>
+<label><input type="radio" name="q8" value="b">短く覚えやすい</label><br>
+<label><input type="radio" name="q8" value="c">意味がない</label><br>
+<label><input type="radio" name="q8" value="d">複雑</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. ドメインのルールで正しいものは？</p>
+<label><input type="radio" name="q9" value="a">複数社共有可能</label><br>
+<label><input type="radio" name="q9" value="b">一つの法人で一つ（.co.jp）</label><br>
+<label><input type="radio" name="q9" value="c">無制限取得</label><br>
+<label><input type="radio" name="q9" value="d">保証不要</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. ビジネスで推奨されるドメインは？</p>
+<label><input type="radio" name="q10" value="a">不明なもの</label><br>
+<label><input type="radio" name="q10" value="b">一般的で認知されているもの</label><br>
+<label><input type="radio" name="q10" value="c">長すぎるもの</label><br>
+<label><input type="radio" name="q10" value="d">無名ドメイン</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

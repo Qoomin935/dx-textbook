@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第6章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第6章 インターネットのしくみ</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. インターネット利用に不可欠なものは？</p>
+<label><input type="radio" name="q1" value="a">プリンター</label><br>
+<label><input type="radio" name="q1" value="b">通信環境</label><br>
+<label><input type="radio" name="q1" value="c">紙</label><br>
+<label><input type="radio" name="q1" value="d">CD</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. 正しい接続の流れはどれか？</p>
+<label><input type="radio" name="q2" value="a">PC→サーバー→ルーター</label><br>
+<label><input type="radio" name="q2" value="b">PC→ルーター→プロバイダ→インターネット</label><br>
+<label><input type="radio" name="q2" value="c">PC→Wi-Fi→CPU</label><br>
+<label><input type="radio" name="q2" value="d">PC→USB</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. Wi-Fiより安定した接続は？</p>
+<label><input type="radio" name="q3" value="a">Bluetooth</label><br>
+<label><input type="radio" name="q3" value="b">LANケーブル</label><br>
+<label><input type="radio" name="q3" value="c">赤外線</label><br>
+<label><input type="radio" name="q3" value="d">USB</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. URLの「http」とは？</p>
+<label><input type="radio" name="q4" value="a">ソフト名</label><br>
+<label><input type="radio" name="q4" value="b">通信プロトコル</label><br>
+<label><input type="radio" name="q4" value="c">アプリ</label><br>
+<label><input type="radio" name="q4" value="d">ファイル</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. IPアドレスとは？</p>
+<label><input type="radio" name="q5" value="a">ユーザー名</label><br>
+<label><input type="radio" name="q5" value="b">インターネット上の住所</label><br>
+<label><input type="radio" name="q5" value="c">メール内容</label><br>
+<label><input type="radio" name="q5" value="d">ソフト名</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. ドメインとは？</p>
+<label><input type="radio" name="q6" value="a">数字の住所</label><br>
+<label><input type="radio" name="q6" value="b">IPアドレスの名前</label><br>
+<label><input type="radio" name="q6" value="c">回線</label><br>
+<label><input type="radio" name="q6" value="d">ケーブル</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. DNSの役割は？</p>
+<label><input type="radio" name="q7" value="a">通信速度を上げる</label><br>
+<label><input type="radio" name="q7" value="b">ドメインをIPに変換</label><br>
+<label><input type="radio" name="q7" value="c">データ保存</label><br>
+<label><input type="radio" name="q7" value="d">電源供給</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. データを小分けにする単位は？</p>
+<label><input type="radio" name="q8" value="a">バイト</label><br>
+<label><input type="radio" name="q8" value="b">パケット</label><br>
+<label><input type="radio" name="q8" value="c">ファイル</label><br>
+<label><input type="radio" name="q8" value="d">フォルダ</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. Wi-Fi規格で新しいほどどうなる？</p>
+<label><input type="radio" name="q9" value="a">遅くなる</label><br>
+<label><input type="radio" name="q9" value="b">速くなる</label><br>
+<label><input type="radio" name="q9" value="c">変わらない</label><br>
+<label><input type="radio" name="q9" value="d">使えない</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. インターネットの特徴は？</p>
+<label><input type="radio" name="q10" value="a">中央管理のみ</label><br>
+<label><input type="radio" name="q10" value="b">自律・分散・協調</label><br>
+<label><input type="radio" name="q10" value="c">停止しやすい</label><br>
+<label><input type="radio" name="q10" value="d">単一構造</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

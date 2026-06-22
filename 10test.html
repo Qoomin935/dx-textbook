@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第10章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第10章 メールとチャットの使い分け</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. メールの特徴は？</p>
+<label><input type="radio" name="q1" value="a">即時性が高い</label><br>
+<label><input type="radio" name="q1" value="b">正式な連絡に向いている</label><br>
+<label><input type="radio" name="q1" value="c">履歴が残らない</label><br>
+<label><input type="radio" name="q1" value="d">短文のみ</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. チャットの特徴は？</p>
+<label><input type="radio" name="q2" value="a">正式文書向け</label><br>
+<label><input type="radio" name="q2" value="b">迅速なやり取り</label><br>
+<label><input type="radio" name="q2" value="c">文章が長い</label><br>
+<label><input type="radio" name="q2" value="d">返信に時間がかかる</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. 契約や重要連絡に適しているのは？</p>
+<label><input type="radio" name="q3" value="a">チャット</label><br>
+<label><input type="radio" name="q3" value="b">メール</label><br>
+<label><input type="radio" name="q3" value="c">電話のみ</label><br>
+<label><input type="radio" name="q3" value="d">口頭</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. 簡単な連絡に適しているのは？</p>
+<label><input type="radio" name="q4" value="a">メール</label><br>
+<label><input type="radio" name="q4" value="b">チャット</label><br>
+<label><input type="radio" name="q4" value="c">書面</label><br>
+<label><input type="radio" name="q4" value="d">郵送</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. メールのメリットは？</p>
+<label><input type="radio" name="q5" value="a">雑に送れる</label><br>
+<label><input type="radio" name="q5" value="b">記録として残せる</label><br>
+<label><input type="radio" name="q5" value="c">即時返信</label><br>
+<label><input type="radio" name="q5" value="d">短文専用</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. チャットのメリットは？</p>
+<label><input type="radio" name="q6" value="a">時間がかかる</label><br>
+<label><input type="radio" name="q6" value="b">すぐにやり取りできる</label><br>
+<label><input type="radio" name="q6" value="c">正式文書</label><br>
+<label><input type="radio" name="q6" value="d">保存不可</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. チャットの注意点は？</p>
+<label><input type="radio" name="q7" value="a">誰も見ない</label><br>
+<label><input type="radio" name="q7" value="b">内容が軽くなりすぎる</label><br>
+<label><input type="radio" name="q7" value="c">削除不可</label><br>
+<label><input type="radio" name="q7" value="d">送信不可</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. メールのデメリットは？</p>
+<label><input type="radio" name="q8" value="a">即時対応できる</label><br>
+<label><input type="radio" name="q8" value="b">返信に時間がかかる</label><br>
+<label><input type="radio" name="q8" value="c">短い</label><br>
+<label><input type="radio" name="q8" value="d">履歴がない</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. 効率的な使い分けとして正しいものは？</p>
+<label><input type="radio" name="q9" value="a">すべてメール</label><br>
+<label><input type="radio" name="q9" value="b">目的に応じて使い分ける</label><br>
+<label><input type="radio" name="q9" value="c">すべてチャット</label><br>
+<label><input type="radio" name="q9" value="d">使わない</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. ビジネスで重要なことは？</p>
+<label><input type="radio" name="q10" value="a">適当に送る</label><br>
+<label><input type="radio" name="q10" value="b">状況に応じたツール選択</label><br>
+<label><input type="radio" name="q10" value="c">どちらか固定</label><br>
+<label><input type="radio" name="q10" value="d">使わない</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

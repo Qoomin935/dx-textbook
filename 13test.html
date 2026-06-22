@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第13章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第13章 業務改善とDXの進め方</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. DXの目的は？</p>
+<label><input type="radio" name="q1" value="a">IT導入だけ</label><br>
+<label><input type="radio" name="q1" value="b">業務の変革</label><br>
+<label><input type="radio" name="q1" value="c">機械化のみ</label><br>
+<label><input type="radio" name="q1" value="d">コスト増加</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. IT導入の最初のステップは？</p>
+<label><input type="radio" name="q2" value="a">システム購入</label><br>
+<label><input type="radio" name="q2" value="b">現状把握</label><br>
+<label><input type="radio" name="q2" value="c">教育</label><br>
+<label><input type="radio" name="q2" value="d">操作習得</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. 業務改善で重要なことは？</p>
+<label><input type="radio" name="q3" value="a">ツール優先</label><br>
+<label><input type="radio" name="q3" value="b">業務理解</label><br>
+<label><input type="radio" name="q3" value="c">コスト削減のみ</label><br>
+<label><input type="radio" name="q3" value="d">人員削減</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. 適切なIT導入とは？</p>
+<label><input type="radio" name="q4" value="a">全て最新ツール</label><br>
+<label><input type="radio" name="q4" value="b">自社に合ったツール選定</label><br>
+<label><input type="radio" name="q4" value="c">高額なもの</label><br>
+<label><input type="radio" name="q4" value="d">無料のみ</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. 失敗するIT導入の特徴は？</p>
+<label><input type="radio" name="q5" value="a">業務に合わせる</label><br>
+<label><input type="radio" name="q5" value="b">目的が不明確</label><br>
+<label><input type="radio" name="q5" value="c">段階導入</label><br>
+<label><input type="radio" name="q5" value="d">現場確認あり</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. 改善の進め方として正しいものは？</p>
+<label><input type="radio" name="q6" value="a">一度で全変更</label><br>
+<label><input type="radio" name="q6" value="b">小さく試す（PDCA）</label><br>
+<label><input type="radio" name="q6" value="c">何もしない</label><br>
+<label><input type="radio" name="q6" value="d">放置</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. 現場の理解が必要な理由は？</p>
+<label><input type="radio" name="q7" value="a">不要</label><br>
+<label><input type="radio" name="q7" value="b">実態に合った導入のため</label><br>
+<label><input type="radio" name="q7" value="c">コスト削減</label><br>
+<label><input type="radio" name="q7" value="d">IT操作</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. IT導入後に必要なことは？</p>
+<label><input type="radio" name="q8" value="a">放置</label><br>
+<label><input type="radio" name="q8" value="b">運用・改善</label><br>
+<label><input type="radio" name="q8" value="c">削除</label><br>
+<label><input type="radio" name="q8" value="d">停止</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. DX推進に必要な人材は？</p>
+<label><input type="radio" name="q9" value="a">ITだけ詳しい人</label><br>
+<label><input type="radio" name="q9" value="b">業務とITを理解する人</label><br>
+<label><input type="radio" name="q9" value="c">営業のみ</label><br>
+<label><input type="radio" name="q9" value="d">経理のみ</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. 業務改善のゴールは？</p>
+<label><input type="radio" name="q10" value="a">ツール導入</label><br>
+<label><input type="radio" name="q10" value="b">仕事が効率化されること</label><br>
+<label><input type="radio" name="q10" value="c">コスト増加</label><br>
+<label><input type="radio" name="q10" value="d">人員減少</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>

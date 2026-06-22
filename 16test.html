@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第16章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第16章 データ活用と意思決定</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. データ活用の目的は？</p>
+<label><input type="radio" name="q1" value="a">保存のみ</label><br>
+<label><input type="radio" name="q1" value="b">意思決定に活かす</label><br>
+<label><input type="radio" name="q1" value="c">削除する</label><br>
+<label><input type="radio" name="q1" value="d">印刷する</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. データ分析の第一歩は？</p>
+<label><input type="radio" name="q2" value="a">結果判断</label><br>
+<label><input type="radio" name="q2" value="b">目的を決める</label><br>
+<label><input type="radio" name="q2" value="c">削除</label><br>
+<label><input type="radio" name="q2" value="d">共有</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. Excelの主な用途は？</p>
+<label><input type="radio" name="q3" value="a">動画再生</label><br>
+<label><input type="radio" name="q3" value="b">データ管理・分析</label><br>
+<label><input type="radio" name="q3" value="c">通信</label><br>
+<label><input type="radio" name="q3" value="d">メール</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. グラフ化の目的は？</p>
+<label><input type="radio" name="q4" value="a">削除</label><br>
+<label><input type="radio" name="q4" value="b">視覚的に分かりやすくする</label><br>
+<label><input type="radio" name="q4" value="c">保存</label><br>
+<label><input type="radio" name="q4" value="d">通信</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. 正しいデータ活用とは？</p>
+<label><input type="radio" name="q5" value="a">勘だけで判断</label><br>
+<label><input type="radio" name="q5" value="b">データに基づく判断</label><br>
+<label><input type="radio" name="q5" value="c">無視</label><br>
+<label><input type="radio" name="q5" value="d">削除</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. 集計の例として正しいものは？</p>
+<label><input type="radio" name="q6" value="a">文字入力</label><br>
+<label><input type="radio" name="q6" value="b">合計・平均の計算</label><br>
+<label><input type="radio" name="q6" value="c">削除のみ</label><br>
+<label><input type="radio" name="q6" value="d">印刷</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. データの「見える化」とは？</p>
+<label><input type="radio" name="q7" value="a">削除</label><br>
+<label><input type="radio" name="q7" value="b">状況を把握できるようにする</label><br>
+<label><input type="radio" name="q7" value="c">通信</label><br>
+<label><input type="radio" name="q7" value="d">保存</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. データ活用の効果は？</p>
+<label><input type="radio" name="q8" value="a">効率低下</label><br>
+<label><input type="radio" name="q8" value="b">業務改善</label><br>
+<label><input type="radio" name="q8" value="c">通信停止</label><br>
+<label><input type="radio" name="q8" value="d">削除</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. 誤ったデータ活用は？</p>
+<label><input type="radio" name="q9" value="a">正確なデータ使用</label><br>
+<label><input type="radio" name="q9" value="b">不正確なデータで判断</label><br>
+<label><input type="radio" name="q9" value="c">分析</label><br>
+<label><input type="radio" name="q9" value="d">確認</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. データ活用で重要なことは？</p>
+<label><input type="radio" name="q10" value="a">直感のみ</label><br>
+<label><input type="radio" name="q10" value="b">データ＋判断力</label><br>
+<label><input type="radio" name="q10" value="c">保存のみ</label><br>
+<label><input type="radio" name="q10" value="d">削除</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>
