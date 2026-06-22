@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第19章 問題（自動判定）</title>
+
+<style>
+.question { margin-bottom:20px; padding:10px; border:1px solid #ccc; }
+.result { font-weight:bold; margin-top:5px; }
+.correct { color:blue; }
+.wrong { color:red; }
+</style>
+
+<script>
+function checkAnswer(qName, correctValue, resultId){
+  const selected = document.querySelector('input[name="' + qName + '"]:checked');
+  if(!selected){
+    document.getElementById(resultId).innerHTML = "選択してください";
+    return;
+  }
+  if(selected.value === correctValue){
+    document.getElementById(resultId).innerHTML = "〇 正解！";
+    document.getElementById(resultId).className = "result correct";
+  } else {
+    document.getElementById(resultId).innerHTML = "✖ 不正解";
+    document.getElementById(resultId).className = "result wrong";
+  }
+}
+</script>
+
+</head>
+<body>
+
+<h2>第19章 業務の標準化とマニュアル化</h2>
+
+<!-- Q1 -->
+<div class="question">
+<p>Q1. 業務標準化の目的は？</p>
+<label><input type="radio" name="q1" value="a">個人任せにする</label><br>
+<label><input type="radio" name="q1" value="b">誰でも同じ業務ができるようにする</label><br>
+<label><input type="radio" name="q1" value="c">業務を減らす</label><br>
+<label><input type="radio" name="q1" value="d">削除する</label><br>
+<button onclick="checkAnswer('q1','b','r1')">判定</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>Q2. マニュアルの役割は？</p>
+<label><input type="radio" name="q2" value="a">削除する</label><br>
+<label><input type="radio" name="q2" value="b">作業手順を共有する</label><br>
+<label><input type="radio" name="q2" value="c">通信</label><br>
+<label><input type="radio" name="q2" value="d">保存のみ</label><br>
+<button onclick="checkAnswer('q2','b','r2')">判定</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>Q3. 標準化されていない業務の問題は？</p>
+<label><input type="radio" name="q3" value="a">効率向上</label><br>
+<label><input type="radio" name="q3" value="b">属人化する</label><br>
+<label><input type="radio" name="q3" value="c">問題なし</label><br>
+<label><input type="radio" name="q3" value="d">高速化</label><br>
+<button onclick="checkAnswer('q3','b','r3')">判定</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>Q4. 良いマニュアルの特徴は？</p>
+<label><input type="radio" name="q4" value="a">曖昧</label><br>
+<label><input type="radio" name="q4" value="b">誰でも理解できる</label><br>
+<label><input type="radio" name="q4" value="c">長すぎる</label><br>
+<label><input type="radio" name="q4" value="d">非公開</label><br>
+<button onclick="checkAnswer('q4','b','r4')">判定</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>Q5. 標準化のメリットは？</p>
+<label><input type="radio" name="q5" value="a">ミス増加</label><br>
+<label><input type="radio" name="q5" value="b">品質の安定</label><br>
+<label><input type="radio" name="q5" value="c">作業増加</label><br>
+<label><input type="radio" name="q5" value="d">停止</label><br>
+<button onclick="checkAnswer('q5','b','r5')">判定</button>
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>Q6. 業務標準化に必要なことは？</p>
+<label><input type="radio" name="q6" value="a">現場無視</label><br>
+<label><input type="radio" name="q6" value="b">現場の意見反映</label><br>
+<label><input type="radio" name="q6" value="c">削除</label><br>
+<label><input type="radio" name="q6" value="d">放置</label><br>
+<button onclick="checkAnswer('q6','b','r6')">判定</button>
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>Q7. マニュアル更新の重要性は？</p>
+<label><input type="radio" name="q7" value="a">不要</label><br>
+<label><input type="radio" name="q7" value="b">最新状態を保つ</label><br>
+<label><input type="radio" name="q7" value="c">削除する</label><br>
+<label><input type="radio" name="q7" value="d">固定する</label><br>
+<button onclick="checkAnswer('q7','b','r7')">判定</button>
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>Q8. 標準化で減るものは？</p>
+<label><input type="radio" name="q8" value="a">作業効率</label><br>
+<label><input type="radio" name="q8" value="b">ミス</label><br>
+<label><input type="radio" name="q8" value="c">品質</label><br>
+<label><input type="radio" name="q8" value="d">データ</label><br>
+<button onclick="checkAnswer('q8','b','r8')">判定</button>
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>Q9. 業務標準化の注意点は？</p>
+<label><input type="radio" name="q9" value="a">固定しすぎない</label><br>
+<label><input type="radio" name="q9" value="b">柔軟に見直す</label><br>
+<label><input type="radio" name="q9" value="c">変更しない</label><br>
+<label><input type="radio" name="q9" value="d">削除</label><br>
+<button onclick="checkAnswer('q9','b','r9')">判定</button>
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>Q10. 標準化の最終目的は？</p>
+<label><input type="radio" name="q10" value="a">管理のみ</label><br>
+<label><input type="radio" name="q10" value="b">組織全体の効率向上</label><br>
+<label><input type="radio" name="q10" value="c">削除</label><br>
+<label><input type="radio" name="q10" value="d">個人作業</label><br>
+<button onclick="checkAnswer('q10','b','r10')">判定</button>
+<div id="r10" class="result"></div>
+</div>
+
+</body>
+</html>
